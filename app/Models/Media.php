@@ -14,6 +14,7 @@ class Media extends Model
         'genre',
         'description',
         'release_year',
+        'thumbnail',
     ];
 
     public function users()

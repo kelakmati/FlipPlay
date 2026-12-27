@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "FlipPlay REST API - Modul 6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"User Baru\",\n  \"email\": \"userbaru@flipplay.com\",\n  \"password\": \"password123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/auth/register"
+      }
+    },
+    {
+      "name": "Auth - Login Creator",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"creator@flipplay.com\",\n  \"password\": \"password123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/auth/login"
+      }
+    },
+    {
+      "name": "Media - Get All (Public)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/media"
+      }
+    },
+    {
+      "name": "Creator Studio - Store Media (FormData)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "title", "value": "Inception", "type": "text" },
+            { "key": "type", "value": "Movie", "type": "text" },
+            { "key": "genre", "value": "Sci-Fi", "type": "text" },
+            { "key": "release_year", "value": "2010", "type": "text" },
+            { "key": "description", "value": "A thief who steals corporate secrets through dream-sharing technology.", "type": "text" },
+            { "key": "thumbnail", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{base_url}}/creator-studio/media"
+      }
+    },
+    {
+      "name": "Creator Studio - Update Media",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "_method", "value": "PUT", "type": "text" },
+            { "key": "title", "value": "Inception (Director's Cut)", "type": "text" },
+            { "key": "type", "value": "Movie", "type": "text" },
+            { "key": "genre", "value": "Sci-Fi, Thriller", "type": "text" }
+          ]
+        },
+        "url": "{{base_url}}/creator-studio/media/1"
+      }
+    },
+    {
+      "name": "Creator Studio - Delete Media",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/creator-studio/media/1"
+      }
+    },
+    {
+      "name": "User Collection - Add Media",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media_id\": 1\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/users/1/collection"
+      }
+    }
+  ]
+}

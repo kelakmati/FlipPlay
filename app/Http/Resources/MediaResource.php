@@ -16,6 +16,8 @@ class MediaResource extends JsonResource
             'genre'        => $this->genre,
             'description'  => $this->description,
             'release_year' => $this->release_year,
+            'thumbnail' => $this->thumbnail,
+            'thumbnail_url' => $this->thumbnail ? asset('storage/' . $this->thumbnail) : null,
             'collected_by' => UserResource::collection($this->whenLoaded('users')),
         ];
     }

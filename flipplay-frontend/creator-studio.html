@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="creator-studio">
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">▶ FlipPlay <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">STUDIO</span></a>
+        <div class="nav-links" id="nav-actions"></div>
+    </nav>
+
+    <main class="container">
+        <div style="margin-bottom: 1.75rem;">
+            <h1 style="font-size: 1.6rem; font-weight: 800;">🎬 Creator Studio</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Unggah, perbarui, dan kelola katalog konten media FlipPlay</p>
+        </div>
+
+        <div class="studio-grid">
+            <!-- Form Tambah / Edit Media -->
+            <div class="card">
+                <h2 id="form-heading" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.1rem;">Tambah Media Baru</h2>
+
+                <form id="media-form" novalidate>
+                    <input type="hidden" id="edit-media-id" value="">
+
+                    <div class="form-group">
+                        <label for="title">Judul Media *</label>
+                        <input type="text" id="title" name="title" placeholder="Contoh: Interstellar">
+                        <span id="error-title" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Tipe Konten *</label>
+                        <select id="type" name="type">
+                            <option value="Movie">Movie</option>
+                            <option value="Series">Series</option>
+                            <option value="Anime">Anime</option>
+                            <option value="Documentary">Documentary</option>
+                        </select>
+                        <span id="error-type" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre">Genre *</label>
+                        <input type="text" id="genre" name="genre" placeholder="Contoh: Sci-Fi, Adventure">
+                        <span id="error-genre" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="release_year">Tahun Rilis</label>
+                        <input type="number" id="release_year" name="release_year" placeholder="2024" min="1900" max="2030">
+                        <span id="error-release_year" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Deskripsi</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Sinopsis singkat media..."></textarea>
+                        <span id="error-description" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thumbnail">Thumbnail Gambar (JPG/PNG/WEBP, Max 10MB)</label>
+                        <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+                        <span id="error-thumbnail" class="error-text"></span>
+                    </div>
+
+                    <div style="display: flex; gap: 0.6rem;">
+                        <button type="submit" id="btn-save-media" class="btn btn-primary btn-full">Publikasikan Media</button>
+                        <button type="button" id="btn-cancel-edit" class="btn btn-outline" style="display: none;">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Daftar Media yang Dikelola -->
+            <div>
+                <div id="studio-status" class="status-box"></div>
+                <div id="studio-media-list" class="media-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@ public function rules(): array
         'genre'        => 'sometimes|string|max:255',
         'description'  => 'nullable|string',
         'release_year' => 'nullable|integer|min:1900|max:2030',
+        'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
     ];
 }
 }
