@@ -21,4 +21,9 @@ class Media extends Model
     {
         return $this->belongsToMany(User::class);
     }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class);
+    }
 }

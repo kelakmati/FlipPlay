@@ -39,7 +39,59 @@
             <div id="collection-status" class="status-box" style="display: none;"></div>
             <div id="collection-grid" class="media-grid"></div>
         </section>
+
+        <!-- Bagian Rating Pribadi Saya (Muncul otomatis jika user sudah login) -->
+        <section id="my-ratings-section" style="display: none; margin-top: 3.5rem;">
+            <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 2rem;">
+            <div style="margin-bottom: 1.25rem;">
+                <h2 style="font-size: 1.35rem; font-weight: 700;">⭐ Rating Pribadi Saya</h2>
+                <p style="color: var(--text-muted); font-size: 0.88rem;">Daftar rating yang pernah kamu berikan terhadap media</p>
+            </div>
+            <div id="ratings-status" class="status-box" style="display: none;"></div>
+            <div id="ratings-grid" class="media-grid"></div>
+        </section>
     </main>
+
+    <!-- Modal Tambah / Ubah Rating -->
+    <div id="rating-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3 id="rating-modal-title">Beri Rating</h3>
+                <button type="button" id="rating-modal-close" class="modal-close" aria-label="Tutup">&times;</button>
+            </div>
+            <p id="rating-media-name" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;"></p>
+
+            <form id="rating-form">
+                <input type="hidden" id="rating-id">
+                <input type="hidden" id="rating-media-id">
+                <input type="hidden" id="rating-score" value="0">
+
+                <div class="form-group">
+                    <label>Nilai Rating (1–5)</label>
+                    <div class="star-picker" id="star-picker">
+                        <button type="button" class="star-btn" data-value="1" title="1 - Sangat buruk">★</button>
+                        <button type="button" class="star-btn" data-value="2" title="2 - Buruk">★</button>
+                        <button type="button" class="star-btn" data-value="3" title="3 - Cukup">★</button>
+                        <button type="button" class="star-btn" data-value="4" title="4 - Baik">★</button>
+                        <button type="button" class="star-btn" data-value="5" title="5 - Sangat baik">★</button>
+                    </div>
+                    <small id="rating-label" class="rating-label-text">Pilih nilai rating (1–5)</small>
+                    <span id="rating-score-error" class="error-text"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating-review">Ulasan Singkat (Opsional)</label>
+                    <textarea id="rating-review" rows="3" maxlength="1000" placeholder="Tulis pendapatmu tentang media ini..."></textarea>
+                    <span id="rating-review-error" class="error-text"></span>
+                </div>
+
+                <div class="media-actions" style="margin-top: 1.25rem;">
+                    <button type="button" id="rating-cancel-btn" class="btn btn-outline">Batal</button>
+                    <button type="submit" id="rating-submit-btn" class="btn btn-primary" style="flex: 1;">Simpan Rating</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script type="module" src="js/app.js"></script>
 </body>

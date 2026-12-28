@@ -31,6 +31,52 @@
 | 🛠️ **Manajemen Konten (CRUD)** | Role `creator` dapat menambah, mengubah, dan menghapus media lengkap dengan validasi *error* per *field* (`422`). |
 | 🖼️ **Upload & Public Storage** | Unggah cover/thumbnail via `FormData` (`multipart/form-data`), tersimpan di `storage/app/public/media`. |
 | 📚 **Koleksi Media Pribadi** | Tambah, lihat, dan hapus media dari koleksi pribadi pengguna (relasi *many-to-many* Eloquent). |
+| ⭐ **Rating Media Pribadi** | Pengguna dapat menambahkan, melihat daftar pribadi, mengubah, dan menghapus rating (1–5) beserta ulasan opsional pada tiap media. |
+
+---
+
+## 🆕 Pembaruan Fitur: Rating Media Pribadi
+
+### Apa Saja yang Diperbarui?
+- **Backend (`flipplay-backend/`):**
+  - Migrasi tabel baru `ratings` (`database/migrations/2026_12_28_000001_create_ratings_table.php`) dengan relasi *foreign key* ke `users` (`user_id`) dan `media` (`media_id`) serta *unique constraint* pada `(user_id, media_id)`.
+  - Model `Rating` (`app/Models/Rating.php`) beserta relasi `ratings()` pada model `User` dan `Media`.
+  - Controller `RatingController` (`app/Http/Controllers/Api/RatingController.php`) dan resource `RatingResource` (`app/Http/Resources/RatingResource.php`).
+  - Route terproteksi JWT di `routes/api.php` (`/api/ratings`).
+- **Frontend (`flipplay-frontend/`):**
+  - Section **⭐ Rating Pribadi Saya** dan modal tambah/ubah rating di `index.html`.
+  - Integrasi API rating (tambah, lihat pribadi, ubah, hapus) di `js/media.js` dan styling di `style.css`.
+- **Perbaikan Path Storage:**
+  - Symlink `flipplay-backend/public/storage` diperbarui agar mengarah ke `flipplay-backend/storage/app/public` sehingga gambar media tampil kembali.
+
+### Fungsi & Aturan Bisnis (*Business Rules*)
+1. **Menambahkan Rating** — Pengguna yang sudah login dapat memberi rating pada tiap media dengan nilai **bilangan bulat 1 sampai 5** (1: Sangat buruk, 2: Buruk, 3: Cukup, 4: Baik, 5: Sangat baik) serta ulasan singkat opsional.
+2. **Melihat Rating Pribadi** — Pengguna dapat melihat daftar rating yang pernah diberikan beserta info media terkait melalui section **Rating Pribadi Saya**.
+3. **Mengubah Rating** — Pengguna dapat memperbarui nilai rating dan ulasan yang sebelumnya pernah diberikan (baik dari katalog media maupun dari daftar rating pribadi).
+4. **Menghapus Rating** — Pengguna dapat menghapus rating miliknya sendiri.
+5. **Validasi & Keamanan:**
+   - Nilai selain bilangan bulat 1–5 ditolak (`422 Unprocessable Content`).
+   - Setiap pengguna hanya bisa memberi **1 rating per media**; penambahan duplikat ditolak (`409 Conflict`).
+   - Identitas pengguna diambil otomatis dari token JWT (`auth('api')->id()`).
+   - Pengguna hanya dapat melihat, mengubah, dan menghapus rating miliknya sendiri (`403 Forbidden` jika mencoba mengakses milik orang lain).
+   - Tidak menyertakan perhitungan rata-rata rating, statistik, maupun peringkat media.
+
+### Cara Menjalankan Fitur Rating
+1. **Pastikan MySQL (Laragon) aktif** dan nama database di `flipplay-backend/.env` sudah sesuai (misalnya `flipplay_api`).
+2. **Jalankan migrasi database** dari folder `flipplay-backend`:
+   ```bash
+   cd flipplay-backend
+   php artisan migrate
+   ```
+   *(Opsional, jika gambar upload tidak muncul, jalankan ulang `php artisan storage:link`.)*
+3. **Jalankan backend & frontend:**
+   - Backend: `php artisan serve` di dalam `flipplay-backend/` (`http://localhost:8000`).
+   - Frontend: buka `flipplay-frontend/index.html` dengan **Live Server**.
+4. **Gunakan fitur di aplikasi:**
+   - Login sebagai user (misalnya `user@flipplay.test` / `password123`).
+   - Klik **★ Beri Rating** pada salah satu kartu media di katalog untuk menambahkan rating (1–5) dan ulasan opsional.
+   - Lihat daftar rating di section **⭐ Rating Pribadi Saya** di bagian bawah halaman.
+   - Gunakan tombol **Ubah** (atau **★ Ubah Rating** di katalog) untuk mengedit, dan tombol **Hapus** untuk menghapus rating milikmu.
 
 ---
 
@@ -53,6 +99,7 @@ flipplay-api/
 │   │   │   ├── Controllers/
 │   │   │   │   ├── Api/
 │   │   │   │   │   ├── MediaController.php            # CRUD & upload thumbnail media
+│   │   │   │   │   ├── RatingController.php           # CRUD rating pribadi user
 │   │   │   │   │   └── UserCollectionController.php   # Koleksi pribadi user (attach/detach)
 │   │   │   │   ├── AuthController.php                 # Register, Login, Me, Logout (JWT)
 │   │   │   │   └── Controller.php
@@ -63,9 +110,11 @@ flipplay-api/
 │   │   │   │   └── UpdateMediaRequest.php             # Validasi edit media (422)
 │   │   │   └── Resources/
 │   │   │       ├── MediaResource.php                  # Format JSON output media
+│   │   │       ├── RatingResource.php                 # Format JSON output rating & media
 │   │   │       └── UserResource.php                   # Format JSON output user & koleksi
 │   │   ├── Models/
 │   │   │   ├── Media.php                              # Model tabel media
+│   │   │   ├── Rating.php                             # Model tabel ratings
 │   │   │   └── User.php                               # Model tabel users
 │   │   └── Providers/
 │   │       └── AppServiceProvider.php
@@ -202,6 +251,10 @@ php artisan serve
 | `GET` | `/api/users/{user}/collection` | ✅ Bearer | User/All | Menampilkan koleksi media pribadi |
 | `POST` | `/api/users/{user}/collection` | ✅ Bearer | User/All | Menambahkan media ke koleksi pribadi |
 | `DELETE` | `/api/users/{user}/collection/{media}` | ✅ Bearer | User/All | Menghapus media dari koleksi pribadi |
+| `GET` | `/api/ratings` | ✅ Bearer | User/All | Menampilkan daftar rating pribadi user yang sedang login |
+| `POST` | `/api/ratings` | ✅ Bearer | User/All | Menambahkan rating baru (`media_id`, `score` 1–5, `review` opsional) |
+| `PATCH` | `/api/ratings/{rating}` | ✅ Bearer | Owner | Mengubah nilai rating / ulasan milik sendiri |
+| `DELETE` | `/api/ratings/{rating}` | ✅ Bearer | Owner | Menghapus rating milik sendiri |
 
 ---
 
